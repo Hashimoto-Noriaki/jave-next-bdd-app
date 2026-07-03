@@ -47,7 +47,7 @@ dependencies {
 	runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.12.6")
 
 	// OpenAPI / Swagger UI
-	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9")
+	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.2")
 
 	// Cucumber BDD
 	testImplementation("io.cucumber:cucumber-java:$cucumberVersion")

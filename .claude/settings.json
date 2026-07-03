@@ -57,6 +57,7 @@
           {
             "type": "command",
             "if": "Bash(git commit*)",
+            "minimumVersion": "1.0.0",
             "command": "cd \"$CLAUDE_PROJECT_DIR\" && ./gradlew test 2>&1",
             "timeout": 300,
             "statusMessage": "コミット前にテストを実行中..."
