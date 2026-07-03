@@ -57,7 +57,7 @@
           {
             "type": "command",
             "if": "Bash(git commit*)",
-            "command": "cd /Users/hashimotonoriaki/git/jave-next-bdd-app && ./gradlew test 2>&1",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && ./gradlew test 2>&1",
             "timeout": 300,
             "statusMessage": "コミット前にテストを実行中..."
           }
