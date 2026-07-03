@@ -10,9 +10,11 @@
       "Bash(./gradlew tasks)",
       "Bash(./gradlew dependencies)",
       "Bash(./gradlew clean)",
+      "Bash(./gradlew openApiGenerate)",
       "Bash(java -version)",
       "Bash(find src *)",
       "Bash(find .claude *)",
+      "Bash(find . *)",
       "Bash(grep -* src/*)",
       "Bash(grep -* .claude/*)",
       "Bash(mkdir -p src/*)",
@@ -21,9 +23,13 @@
       "Bash(git log *)",
       "Bash(git add src/*)",
       "Bash(git add .claude/*)",
+      "Bash(git add src/main/resources/openapi/*)",
       "Bash(git add *.md)",
       "Bash(git add *.kts)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(gh pr create*)",
+      "Bash(gh pr view*)",
+      "Bash(gh issue*)"
     ],
     "deny": [
       "Bash(rm *)",
@@ -41,6 +47,22 @@
       "Bash(pkill *)",
       "Bash(psql *)",
       "Bash(dropdb *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit*)",
+            "command": "cd /Users/hashimotonoriaki/git/jave-next-bdd-app && ./gradlew test 2>&1",
+            "timeout": 300,
+            "statusMessage": "コミット前にテストを実行中..."
+          }
+        ]
+      }
     ]
   }
 }
