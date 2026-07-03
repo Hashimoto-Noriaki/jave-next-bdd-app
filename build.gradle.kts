@@ -62,12 +62,14 @@ openApiGenerate {
 	outputDir.set(layout.buildDirectory.dir("generated/openapi").get().asFile.absolutePath)
 	apiPackage.set("com.example.matching.presentation.api")
 	modelPackage.set("com.example.matching.presentation.dto")
-	generateModels.set(false)
+	globalProperties.set(mapOf(
+		"apis" to "",
+		"supportingFiles" to "false",
+	))
 	generateApiDocumentation.set(false)
 	generateModelDocumentation.set(false)
 	generateApiTests.set(false)
 	generateModelTests.set(false)
-	generateSupportingFiles.set(false)
 	configOptions.set(mapOf(
 		"interfaceOnly" to "true",
 		"useSpringBoot3" to "true",
