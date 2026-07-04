@@ -21,7 +21,18 @@ export const customFetch = async <T>(
 
   const res = await fetch(`${API_BASE_URL}${url}`, { ...options, headers });
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-  const data = body ? JSON.parse(body) : undefined;
+
+  let data: unknown = undefined;
+  if (body) {
+    const contentType = res.headers.get("content-type");
+    if (contentType?.includes("application/json")) {
+      try {
+        data = JSON.parse(body);
+      } catch {
+        data = undefined;
+      }
+    }
+  }
 
   // レスポンス型は operationId ごとにステータスコードで判別されるユニオン型
   // (例: registerResponse = registerResponse201 | registerResponse409) になっているため、
