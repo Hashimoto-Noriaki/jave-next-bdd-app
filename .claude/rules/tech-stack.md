@@ -13,7 +13,8 @@
 | モック | Mockito |
 | コンテナ | Testcontainers (統合テスト) |
 | API仕様 | OpenAPI 3 (springdoc-openapi) |
-| フロントエンド | **Next.js（導入検討中）** |
+| フロントエンド | Next.js 16 (App Router) + TypeScript |
+| APIクライアント生成 | orval（`openapi.yaml` → TanStack Query hooks） |
 
 ## プロジェクト構造
 
@@ -26,7 +27,8 @@ src/
 │   │   ├── infrastructure/  # Repository実装・外部連携
 │   │   └── presentation/    # Controller・DTO
 │   └── resources/
-│       └── application.yml
+│       ├── application.properties
+│       └── openapi/openapi.yaml  # API仕様（バックエンド・フロントエンド共通のソース）
 └── test/
     ├── java/com/example/matching/
     │   ├── bdd/
@@ -40,7 +42,22 @@ src/
             ├── profile/
             ├── matching/
             └── message/
+
+frontend/                     # Next.js アプリ（同一リポジトリ内）
+├── orval.config.ts           # openapi.yaml からのクライアント生成設定
+├── src/
+│   ├── app/                  # App Router（ページ・レイアウト）
+│   └── lib/api/
+│       ├── generated/        # orval生成物（gitignore対象、要`npm run generate:api`）
+│       └── mutator/custom-fetch.ts  # fetch実行・認証ヘッダー付与
+└── package.json
 ```
+
+### フロントエンド・バックエンド連携
+
+- API仕様は `src/main/resources/openapi/openapi.yaml` を単一のソースとし、バックエンド（spring generator）・フロントエンド（orval）の両方がここから生成する
+- フロントエンドのクライアントは `frontend/` で `npm run generate:api` を実行して生成する（`predev`/`prebuild` で自動実行）。生成物はコミットしない
+- ローカル開発時、Next.js dev server (`http://localhost:3000`) から Spring Boot (`http://localhost:8080`) への CORS は `SecurityConfig` の `app.cors.allowed-origins` で許可している
 
 ## ドメインモデル
 
