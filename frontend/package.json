@@ -3,10 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "npm run generate:api",
     "dev": "next dev",
+    "prebuild": "npm run generate:api",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "generate:api": "orval --config orval.config.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.101.2",
@@ -21,6 +24,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
+    "orval": "^8.20.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

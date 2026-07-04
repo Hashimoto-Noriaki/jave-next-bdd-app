@@ -1,17 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is the Next.js frontend for the matching app, bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## APIクライアントの生成
+
+バックエンドの `../src/main/resources/openapi/openapi.yaml` を単一のソースとして、[orval](https://orval.dev/) で TanStack Query 用のクライアント(hooks + 型)を生成する。
+
+```bash
+npm run generate:api
+```
+
+生成物は `src/lib/api/generated/` 配下に出力され、コミットしない(`npm run dev` / `npm run build` の前に自動生成される)。
 
 ## Getting Started
 
-First, run the development server:
+バックエンド(`http://localhost:8080`)を起動した状態で、開発サーバーを起動する:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
